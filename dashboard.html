@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <script type="module" src="app.js" defer></script>
+</head>
+
+<body>
+  <!-- HEADER -->
+<div class="admin-header">
+
+  <div class="admin-title">
+    <h2>Admin Dashboard</h2>
+    <span id="adminName">Hello</span>
+  </div>
+
+  <button
+    class="logout-btn"
+    onclick="logout()">
+    Logout
+  </button>
+
+</div>
+
+
+<!-- SEARCH BAR -->
+<div class="search-box" style="display:flex;align-items:center;">
+
+
+  <input
+    type="text"
+    id="searchBox"
+    placeholder="Search by name / email / ID">
+
+  <button id="filterBtn" class="filter-btn">⚙️</button>
+
+</div>
+
+<!-- COLLEGE FILTER (HIDDEN BY DEFAULT) -->
+<div id="collegeFilterBox" class="filter-panel hidden">
+
+  <input
+    type="text"
+    id="collegeFilter"
+    placeholder="Filter by college..."
+    autocomplete="off">
+
+  <div
+    id="collegeFilterList"
+    class="suggestions-box">
+  </div>
+
+</div>
+
+
+
+
+  <!-- USERS -->
+  <section class="card">
+
+    <h3>All Users</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>College</th>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Status</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="userList"></tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- DELETED USERS -->
+  <section class="card">
+
+    <h3>Deleted Users</h3>
+
+    <div id="deletedList"></div>
+
+  </section>
+
+
+  <!-- LOGS -->
+  <section class="card">
+
+    <h3>Admin Activity Logs</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Admin</th>
+            <th>Action</th>
+            <th>User</th>
+          </tr>
+        </thead>
+
+        <tbody id="logBody"></tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+</div>
+
+</body>
+</html>
